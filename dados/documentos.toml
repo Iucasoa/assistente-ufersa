@@ -1,0 +1,230 @@
+# Documentos que o assistente conhece.
+#
+# Só entra no resultado o que estiver "em vigor" ou "alterado" E com conferido_por preenchido.
+# Situações: em vigor, alterado (parte do texto mudou), revogado, em dúvida.
+# Para confirmar uma norma, acrescente: conferido_por = "Nome (AAAA-MM-DD)"
+
+[[documento]]
+id = "consepe-004-2018"
+titulo = "Avaliação da aprendizagem (Resolução CONSEPE 004/2018)"
+numero = "004/2018"
+data = "2018-09-13"
+url = "https://documentos.ufersa.edu.br/wp-content/uploads/sites/79/2018/09/RESOLUCAO_004_2018.pdf"
+tipo = "norma"
+situacao = "em vigor"
+
+[[documento]]
+id = "consepe-002-2019"
+titulo = "Estágio supervisionado (Resolução CONSEPE 002/2019)"
+numero = "002/2019"
+data = "2019-06-19"
+url = "https://documentos.ufersa.edu.br/wp-content/uploads/sites/79/2019/06/002_2019.pdf"
+tipo = "norma"
+situacao = "em vigor"
+
+[[documento]]
+id = "consepe-003-2019"
+titulo = "Trabalho de Conclusão de Curso (Resolução CONSEPE 003/2019)"
+numero = "003/2019"
+data = "2019-10-22"
+url = "https://documentos.ufersa.edu.br/wp-content/uploads/sites/79/2019/11/003_2019.pdf"
+tipo = "norma"
+situacao = "em vigor"
+observacao = "PDF escaneado: o texto vem de uma transcrição."
+transcricao = "consepe-003-2019.md"
+
+[documento.lacunas_explicadas]
+6 = "O original pula do art. 5º (página 1) para o art. 7º (página 2)."
+
+[[documento]]
+id = "consepe-15-2025"
+titulo = "Quebra de pré-requisito e turma especial (Resolução CONSEPE 15/2025)"
+numero = "15/2025"
+data = "2025-04-17"
+url = "https://documentos.ufersa.edu.br/wp-content/uploads/sites/79/2025/06/Resolucao-no-15.-de-2025-do-Consepe.pdf"
+tipo = "norma"
+situacao = "em vigor"
+
+[[documento]]
+id = "consepe-40-2024"
+titulo = "Provas e faltas em dias de guarda religiosa (Resolução CONSEPE 40/2024)"
+numero = "40/2024"
+data = "2024-07-24"
+url = "https://documentos.ufersa.edu.br/wp-content/uploads/sites/79/2024/07/Resolucao-no-40-de-2024-do-Consepe.pdf"
+tipo = "norma"
+situacao = "em vigor"
+
+[[documento]]
+id = "consepe-3-2023"
+titulo = "Hora-aula e horários (Resolução CONSEPE 3/2023)"
+numero = "3/2023"
+data = "2023-01-19"
+url = "https://documentos.ufersa.edu.br/wp-content/uploads/sites/79/2023/02/Resolucao-Consepe-no-3-2023.pdf"
+tipo = "norma"
+situacao = "alterado"
+
+[[documento.substituicoes]]
+artigo = "4"
+numero = "98/2025"
+url = "https://documentos.ufersa.edu.br/wp-content/uploads/sites/79/2026/01/Resolucao-no-98-de-2025-do-Consepe.pdf"
+pagina = 1
+transcricao = "consepe-3-2023-art-4.md"
+
+[[documento]]
+id = "prograd-in-07-2023"
+titulo = "Cancelamento de vínculo por abandono (Instrução Normativa PROGRAD 07/2023)"
+numero = "07/2023"
+data = "2023-11-03"
+url = "https://prograd.ufersa.edu.br/wp-content/uploads/sites/10/2024/06/Instrucao_Normativa_07-2023.pdf"
+tipo = "norma"
+situacao = "em vigor"
+observacao = "Validada pela Resolução CONSEPE 29/2024."
+
+[[documento]]
+id = "consepe-52-2021"
+titulo = "Extensão no currículo (Resolução CONSEPE 52/2021)"
+numero = "52/2021"
+data = "2021-10-25"
+url = "https://documentos.ufersa.edu.br/wp-content/uploads/sites/79/2023/11/RESOLUCAO-CONSEPE-No-52-atualizada-em-2023-1.pdf"
+tipo = "norma"
+situacao = "em vigor"
+observacao = "Versão atualizada em 2023, com o texto antigo riscado."
+
+[documento.lacunas_explicadas]
+12 = "O original pula do art. 11 para o art. 13."
+
+[[documento]]
+id = "conjunta-in-01-2023"
+titulo = "Registro da extensão (Instrução Normativa Conjunta PROEC/PROGRAD 01/2023)"
+numero = "01/2023"
+data = "2023-12-01"
+url = "https://prograd.ufersa.edu.br/wp-content/uploads/sites/10/2024/02/IN_CONJUNTA_PROEC_PROGRAD_No_01_2023.pdf"
+tipo = "norma"
+situacao = "em vigor"
+
+[[documento]]
+id = "consepe-002-2018"
+titulo = "Mobilidade acadêmica (Resolução CONSEPE 002/2018)"
+numero = "002/2018"
+data = "2018-07-17"
+url = "https://documentos.ufersa.edu.br/wp-content/uploads/sites/79/2018/07/2-1.pdf"
+tipo = "norma"
+situacao = "em vigor"
+
+[[documento]]
+id = "consuni-75-2022"
+titulo = "Láurea acadêmica (Resolução CONSUNI 75/2022)"
+numero = "75/2022"
+data = "2022-10-25"
+url = "https://documentos.ufersa.edu.br/wp-content/uploads/sites/79/2023/11/Resolucao-Consuni-no-75-2022-1.pdf"
+tipo = "norma"
+situacao = "em vigor"
+observacao = "Versão atualizada pela Resolução CONSUNI 85/2023, com o texto antigo riscado."
+
+[[documento]]
+id = "consuni-97-2023"
+titulo = "Convivência do corpo discente (Resolução CONSUNI 97/2023)"
+numero = "97/2023"
+data = "2023-12-22"
+url = "https://documentos.ufersa.edu.br/wp-content/uploads/sites/79/2023/12/Resolucao-Consuni-no-97-2023-1.pdf"
+tipo = "norma"
+situacao = "em vigor"
+
+[[documento]]
+id = "consuni-47-2025"
+titulo = "Inclusão e acessibilidade (Resolução CONSUNI 47/2025)"
+numero = "47/2025"
+data = "2025-07-31"
+url = "https://documentos.ufersa.edu.br/wp-content/uploads/sites/79/2025/08/Resolucao-no-47-de-2025-do-Consuni-1.pdf"
+tipo = "norma"
+situacao = "em vigor"
+
+[[documento]]
+id = "calendario-2026-2"
+titulo = "Calendário Acadêmico 2026.2"
+numero = "2026.2"
+data = "2026-10-15"
+url = "https://prograd.ufersa.edu.br/wp-content/uploads/sites/10/2026/10/Calendario-Academico-2026.2-Atualizado-15-Out-2026.pdf"
+tipo = "calendario"
+situacao = "em vigor"
+observacao = "Existe um calendário alternativo: confirmar qual vale para cada campus."
+
+[[documento]]
+id = "calendario-2027-1"
+titulo = "Calendário Acadêmico 2027.1"
+numero = "2027.1"
+data = "2026-09"
+url = "https://prograd.ufersa.edu.br/wp-content/uploads/sites/10/2026/09/Calendario-Academico-2027.1.pdf"
+tipo = "calendario"
+situacao = "em vigor"
+observacao = "Aprovado pela Resolução CONSEPE 77/2026."
+
+[[documento]]
+id = "calendario-2027-2"
+titulo = "Calendário Acadêmico 2027.2"
+numero = "2027.2"
+data = "2026-09"
+url = "https://prograd.ufersa.edu.br/wp-content/uploads/sites/10/2026/09/Calendario-Academico-2027.2.pdf"
+tipo = "calendario"
+situacao = "em vigor"
+observacao = "Aprovado pela Resolução CONSEPE 77/2026."
+
+[[documento]]
+id = "consuni-003-2013"
+titulo = "Monitoria (Resolução CONSUNI 003/2013)"
+numero = "003/2013"
+data = "2013-05-15"
+url = "https://prograd.ufersa.edu.br/wp-content/uploads/sites/10/2016/08/REGULAMENTA_MONITORIA_RESOLUCAO_CONSUNI_003_2013.pdf"
+tipo = "norma"
+situacao = "em dúvida"
+observacao = "É antiga: confirmar com a PROGRAD."
+
+[[documento]]
+id = "consepe-001-2008"
+titulo = "Atividades complementares (Resolução CONSEPE 001/2008)"
+numero = "001/2008"
+data = "2008-04-17"
+url = "https://prograd.ufersa.edu.br/wp-content/uploads/sites/10/2016/08/RESOLUCAO_CONSEPE_001_2008.pdf"
+tipo = "norma"
+situacao = "em dúvida"
+observacao = "É antiga: confirmar com a PROGRAD."
+
+[[documento]]
+id = "consepe-013-2013"
+titulo = "Ocupação de vagas nas turmas (Resolução CONSEPE 013/2013)"
+numero = "013/2013"
+data = "2013-11-13"
+url = "https://prograd.ufersa.edu.br/wp-content/uploads/sites/10/2016/08/REGRAS_OCUPACAO_VAGAS_RESOLUCAO_CONSEPE_013_2013.pdf"
+tipo = "norma"
+situacao = "em dúvida"
+observacao = "É antiga: confirmar com a PROGRAD."
+
+[[documento]]
+id = "prograd-in-02-2023"
+titulo = "Regime domiciliar extraordinário (Instrução Normativa PROGRAD 02/2023)"
+numero = "02/2023"
+data = "2023-01-09"
+url = "https://prograd.ufersa.edu.br/wp-content/uploads/sites/10/2023/11/Instrucao_Normativa-Regime_Domiciliar_Extraordinario-2023-1.pdf"
+tipo = "norma"
+situacao = "em dúvida"
+observacao = "Trata de um regime extraordinário: confirmar com a PROGRAD."
+
+[[documento]]
+id = "consepe-003-2014"
+titulo = "Reingresso, reopção e transferência (Resolução CONSEPE 003/2014)"
+numero = "003/2014"
+data = "2014"
+url = "https://prograd.ufersa.edu.br/wp-content/uploads/sites/10/2016/08/REGULAMENTA_REING_REOP_TRANF_PORT_DIPLOMA_CONSEPE_003_2014.pdf"
+tipo = "norma"
+situacao = "em dúvida"
+observacao = "Escaneada e com anexo alterado: fica para depois."
+
+[[documento]]
+id = "consepe-001-2013"
+titulo = "Trabalho de Conclusão de Curso (Resolução CONSEPE 001/2013)"
+numero = "001/2013"
+data = "2013-03-14"
+url = "https://prograd.ufersa.edu.br/wp-content/uploads/sites/10/2016/08/REGULAMENTA_TCC_RESOLUCAO_CONSEPE_001_2013.pdf"
+tipo = "norma"
+situacao = "revogado"
+observacao = "Revogada pela Resolução CONSEPE 003/2019, art. 21."
