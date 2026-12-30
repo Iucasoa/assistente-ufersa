@@ -31,7 +31,8 @@ def main() -> None:
     comandos.add_parser("perguntar", help="mostra os 5 trechos mais prováveis").add_argument("pergunta")
     comandos.add_parser("avaliar", help="compara as três buscas nas perguntas de ajuste")
     args = opcoes.parse_args()
-    sys.stdout.reconfigure(encoding="utf-8")
+    for canal in (sys.stdout, sys.stderr):
+        canal.reconfigure(encoding="utf-8")
 
     if args.comando == "carregar":
         trechos = ler_arquivo(RAIZ / "saida", args.previa, publicado=bool(os.environ.get("DATABASE_URL")))

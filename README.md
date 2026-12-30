@@ -53,6 +53,8 @@ Resultado em 24 perguntas, contando quando o artigo certo aparece entre os 5 pri
 
 **Limites desta medida:** são poucas perguntas, escritas durante o desenvolvimento e ainda não conferidas por outra pessoa. A busca foi ajustada com elas, então o resultado tende a ser otimista. Diferenças de um ou dois acertos não provam que um modelo é melhor. O menor foi mantido por ser mais leve. A medida final usará dúvidas reais de estudantes, que não participaram dos ajustes.
 
+**Problema conhecido:** os três calendários repetem as mesmas atividades e podem ocupar três dos cinco resultados. Falta dar preferência ao semestre atual.
+
 ## Como rodar
 
 Precisa de Python 3.12 ou mais novo.
