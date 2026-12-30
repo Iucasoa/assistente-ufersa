@@ -1,5 +1,6 @@
 import hashlib
 import re
+from datetime import date
 
 import pytest
 
@@ -119,3 +120,18 @@ def test_palavra_rara_vale_mais_que_palavra_comum(banco):
     comuns = [trecho(str(i), f"Art. {i}º O discente do curso.") for i in range(1, 9)]
     carregar(banco, [*comuns, trecho("9", "Art. 9º A láurea será entregue na cerimônia.")], vetorizar)
     assert artigos(por_palavras(banco, "láurea para discente do curso"))[0] == "9"
+
+
+def test_buscas_trazem_so_a_proxima_data_do_calendario(banco):
+    datas = [("2026.2", "10/08/2026"), ("2027.1", "08/03/2027"), ("2027.2", "09/08/2027")]
+    aulas = [Trecho("c" + s, "Calendário", "", 1, f"{s} | Período | Início das aulas: {d}", "u") for s, d in datas]
+    carregar(banco, [*aulas, *TRECHOS], vetorizar)
+    pergunta = "início das aulas"
+    vetor = vetorizar([pergunta])[0]
+    hoje = date(2026, 12, 30)
+    for achados in (
+        por_palavras(banco, pergunta, hoje=hoje),
+        por_significado(banco, vetor, pergunta, hoje=hoje),
+        combinada(banco, pergunta, vetor, hoje=hoje),
+    ):
+        assert [a.trecho.doc_id for a in achados if a.trecho.doc_id != "n"] == ["c2027.1"]

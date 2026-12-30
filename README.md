@@ -43,17 +43,19 @@ Estudante pergunta "tirei 5 de média, ainda tenho chance?", mas a norma fala em
 - **Por significado:** vetores no pgvector, gerados por um modelo que roda no próprio computador, sem chave de API.
 - **Combinada:** soma pela posição em cada lista (*reciprocal rank fusion*).
 
+Os três calendários repetem as mesmas atividades. De cada uma, a busca mostra só a próxima data que ainda não passou. Se a pergunta cita o semestre, como "2027.1", vale o calendário dele.
+
 Resultado em 24 perguntas, contando quando o artigo certo aparece entre os 5 primeiros:
 
 | Modelo de vetores | Palavras | Significado | Combinada |
 |---|---|---|---|
-| MiniLM multilíngue (em uso) | 14 | 16 | **19** |
-| MPNet multilíngue | 14 | 20 | 19 |
-| E5 large multilíngue | 14 | 19 | 18 |
+| MiniLM multilíngue (em uso) | 15 | 17 | **19** |
+| MPNet multilíngue | 15 | 20 | 19 |
+| E5 large multilíngue | 15 | 19 | 18 |
 
 **Limites desta medida:** são poucas perguntas, escritas durante o desenvolvimento e ainda não conferidas por outra pessoa. A busca foi ajustada com elas, então o resultado tende a ser otimista. Diferenças de um ou dois acertos não provam que um modelo é melhor. O menor foi mantido por ser mais leve. A medida final usará dúvidas reais de estudantes, que não participaram dos ajustes.
 
-**Problema conhecido:** os três calendários repetem as mesmas atividades e podem ocupar três dos cinco resultados. Falta dar preferência ao semestre atual.
+**Problema conhecido:** perguntas muito informais ainda falham, como "quantas faltas eu posso ter em uma disciplina?".
 
 ## Como rodar
 

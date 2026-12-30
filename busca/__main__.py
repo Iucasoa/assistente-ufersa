@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 import sys
+from datetime import date
 from pathlib import Path
 
 from busca.avaliar import carregar_perguntas, medir
@@ -11,6 +12,7 @@ from busca.vetores import Vetorizador
 from normas.artigos import Trecho
 
 RAIZ = Path(__file__).parent.parent
+DIA_DA_MEDIDA = date(2026, 9, 1)  # Fixo, para o resultado não mudar conforme o dia em que se roda.
 
 
 def ler_arquivo(saida: Path, previa: bool, publicado: bool) -> list[Trecho]:
@@ -55,9 +57,9 @@ def _avaliar(conexao, modelo: Vetorizador) -> None:
     trechos = [Trecho(*linha) for linha in conexao.execute(f"select {CAMPOS} from trechos t")]
     perguntas = carregar_perguntas(RAIZ / "dados" / "perguntas-ajuste.toml", trechos)
     buscas = {
-        "palavras": lambda p: por_palavras(conexao, p),
-        "significado": lambda p: por_significado(conexao, modelo.pergunta(p)),
-        "combinada": lambda p: combinada(conexao, p, modelo.pergunta(p)),
+        "palavras": lambda p: por_palavras(conexao, p, hoje=DIA_DA_MEDIDA),
+        "significado": lambda p: por_significado(conexao, modelo.pergunta(p), p, hoje=DIA_DA_MEDIDA),
+        "combinada": lambda p: combinada(conexao, p, modelo.pergunta(p), hoje=DIA_DA_MEDIDA),
     }
     medidas = {nome: medir(perguntas, lambda p: [a.trecho for a in buscar(p)]) for nome, buscar in buscas.items()}
 

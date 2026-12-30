@@ -1,12 +1,12 @@
 """PostgreSQL com pgvector: local por padrão, ou o de DATABASE_URL."""
 
 import os
-import unicodedata
 from collections.abc import Callable
 from pathlib import Path
 
 import psycopg
 
+from busca.texto import sem_acento
 from busca.vetores import partes
 from normas.artigos import Trecho
 
@@ -46,10 +46,6 @@ def conectar(url: str | None = None) -> psycopg.Connection:
 def criar(conexao: psycopg.Connection) -> None:
     conexao.execute(ESQUEMA)
     conexao.commit()
-
-
-def sem_acento(texto: str) -> str:
-    return "".join(c for c in unicodedata.normalize("NFD", texto) if not unicodedata.combining(c))
 
 
 def em_vetor(numeros: list[float]) -> str:
