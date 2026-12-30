@@ -1,0 +1,123 @@
+# Perguntas usadas para ajustar a busca. Rascunho: as respostas esperadas ainda
+# precisam ser conferidas. A medida final usa outras perguntas, nunca estas.
+# esperado = "documento#artigo"; vazio quando as normas carregadas não respondem.
+
+[[pergunta]]
+texto = "qual a nota mínima pra passar direto?"
+esperado = ["consepe-004-2018#11"]
+
+[[pergunta]]
+texto = "quantas faltas eu posso ter em uma disciplina?"
+esperado = ["consepe-004-2018#11"]
+
+[[pergunta]]
+texto = "tirei 5 de média, ainda tenho chance?"
+esperado = ["consepe-004-2018#14"]
+
+[[pergunta]]
+texto = "quanto preciso tirar na prova final?"
+esperado = ["consepe-004-2018#15", "consepe-004-2018#16"]
+
+[[pergunta]]
+texto = "faltei no dia da prova, e agora?"
+esperado = ["consepe-004-2018#17"]
+
+[[pergunta]]
+texto = "acho que o professor corrigiu minha prova errado"
+esperado = ["consepe-004-2018#10"]
+
+[[pergunta]]
+texto = "atestado médico abona falta?"
+esperado = ["consepe-004-2018#18"]
+
+[[pergunta]]
+texto = "em quanto tempo o professor tem que lançar as notas?"
+esperado = ["consepe-004-2018#9"]
+
+[[pergunta]]
+texto = "posso estagiar em duas empresas ao mesmo tempo?"
+esperado = ["consepe-002-2019#14"]
+
+[[pergunta]]
+texto = "já trabalho na área, dá pra contar como estágio?"
+esperado = ["consepe-002-2019#20"]
+
+[[pergunta]]
+texto = "por quanto tempo posso ficar no mesmo estágio?"
+esperado = ["consepe-002-2019#15"]
+
+[[pergunta]]
+texto = "posso começar o estágio nas férias?"
+esperado = ["consepe-002-2019#10"]
+
+[[pergunta]]
+texto = "estágio que não é obrigatório tem que ser pago?"
+esperado = ["consepe-002-2019#19"]
+
+[[pergunta]]
+texto = "posso fazer tcc em dupla?"
+esperado = ["consepe-003-2019#3"]
+
+[[pergunta]]
+texto = "quantas pessoas tem na banca do tcc?"
+esperado = ["consepe-003-2019#13"]
+
+[[pergunta]]
+texto = "quero trocar de orientador do tcc"
+esperado = ["consepe-003-2019#11", "calendario-2026-2#Mudança de orientador de TCC"]
+
+[[pergunta]]
+texto = "qual o máximo de créditos que posso pegar no semestre?"
+esperado = ["consepe-3-2023#4"]
+
+[[pergunta]]
+texto = "posso pegar uma matéria sem ter passado no pré-requisito?"
+esperado = ["consepe-15-2025#3", "consepe-15-2025#4"]
+
+[[pergunta]]
+texto = "minha religião não permite aula no sábado"
+esperado = ["consepe-40-2024#2", "consepe-40-2024#3"]
+
+[[pergunta]]
+texto = "quanto de extensão eu preciso pra me formar?"
+esperado = ["consepe-52-2021#4", "consepe-52-2021#6"]
+
+[[pergunta]]
+texto = "quero passar um semestre em outro campus da ufersa"
+esperado = ["consepe-002-2018#12", "consepe-002-2018#13"]
+
+[[pergunta]]
+texto = "quem ganha a láurea?"
+esperado = ["consuni-75-2022#3"]
+
+[[pergunta]]
+texto = "posso beber cerveja no campus?"
+esperado = ["consuni-97-2023#11 (anexo)"]
+
+[[pergunta]]
+texto = "quando começam as aulas de 2026.2?"
+esperado = ["calendario-2026-2#Início das aulas"]
+
+[[pergunta]]
+texto = "como faço para trancar o curso?"
+esperado = []
+
+[[pergunta]]
+texto = "qual o valor do auxílio permanência?"
+esperado = []
+
+[[pergunta]]
+texto = "que horas abre o restaurante universitário?"
+esperado = []
+
+[[pergunta]]
+texto = "onde faço a carteirinha de estudante?"
+esperado = []
+
+[[pergunta]]
+texto = "quem é o coordenador de Engenharia de Computação?"
+esperado = []
+
+[[pergunta]]
+texto = "esqueci a senha do SIGAA"
+esperado = []

@@ -4,17 +4,17 @@ version = "0.1.0"
 description = "Perguntas e respostas sobre as normas de graduação da UFERSA, sempre com a fonte"
 requires-python = ">=3.12"
 license = "MIT"
-dependencies = ["pdfplumber>=0.11"]
+dependencies = ["fastembed>=0.7", "pdfplumber>=0.11", "psycopg[binary]>=3.2"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pgserver>=0.1.4", "pytest>=8"]
 
 [build-system]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["normas"]
+packages = ["busca", "normas"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
