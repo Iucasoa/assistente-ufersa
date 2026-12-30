@@ -19,16 +19,29 @@ class Achado:
 
 
 def por_palavras(conexao: psycopg.Connection, pergunta: str, limite: int = 5) -> list[Achado]:
-    """Basta uma palavra em comum; quem tem mais palavras vem antes."""
+    """BM25: palavra rara vale mais, repetir ajuda cada vez menos e texto longo não leva vantagem.
+
+    O ts_rank do PostgreSQL não considera a raridade das palavras. São poucas centenas de
+    trechos, então calcular na consulta é rápido.
+    """
     linhas = conexao.execute(
-        f"""with consulta as (
-                select string_agg(quote_literal(lexeme), ' | ')::tsquery as q
-                from unnest(to_tsvector('portuguese', %s) || to_tsvector('portuguese', %s))
+        f"""with termos as (
+                select lexeme from unnest(to_tsvector('portuguese', %(p)s) || to_tsvector('portuguese', %(sem)s))
+            ), geral as (
+                select count(*) as total, avg(length(palavras)) as media from trechos
+            ), iguais as (
+                select t.id, lexeme, cardinality(l.positions) as vezes, length(t.palavras) as tamanho
+                from trechos t cross join lateral unnest(t.palavras) l join termos using (lexeme)
+            ), pesos as (
+                select lexeme, ln(1 + (total - count(*) + 0.5) / (count(*) + 0.5)) as peso
+                from iguais, geral group by lexeme, total
+            ), notas as (
+                select id, sum(peso * vezes * 2.2 / (vezes + 1.2 * (0.25 + 0.75 * tamanho / media))) as nota
+                from iguais join pesos using (lexeme), geral group by id
             )
-            select {CAMPOS}, ts_rank(t.palavras, q, 1) as nota
-            from trechos t, consulta where t.palavras @@ q
-            order by nota desc, t.id limit %s""",
-        (pergunta, sem_acento(pergunta), limite),
+            select {CAMPOS}, nota from notas join trechos t using (id)
+            order by nota desc, id limit %(limite)s""",
+        {"p": pergunta, "sem": sem_acento(pergunta), "limite": limite},
     ).fetchall()
     return _achados(linhas)
 

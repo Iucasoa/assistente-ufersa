@@ -26,7 +26,6 @@ create table if not exists trechos (
     alterado_por text not null,
     palavras tsvector not null
 );
-create index if not exists trechos_palavras on trechos using gin (palavras);
 create table if not exists partes (
     trecho_id integer not null references trechos on delete cascade,
     vetor vector not null

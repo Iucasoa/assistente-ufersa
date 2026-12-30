@@ -113,3 +113,9 @@ def test_partes_dividem_paragrafo_maior_que_o_limite():
     pedacos = partes(trecho("1", "palavra " * 200), maximo=300)
     assert all(len(p) <= 330 for p in pedacos)
     assert " ".join(pedacos).count("palavra") == 200
+
+
+def test_palavra_rara_vale_mais_que_palavra_comum(banco):
+    comuns = [trecho(str(i), f"Art. {i}º O discente do curso.") for i in range(1, 9)]
+    carregar(banco, [*comuns, trecho("9", "Art. 9º A láurea será entregue na cerimônia.")], vetorizar)
+    assert artigos(por_palavras(banco, "láurea para discente do curso"))[0] == "9"
