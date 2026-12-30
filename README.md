@@ -9,7 +9,7 @@ Projeto para responder perguntas de estudantes sobre as regras da graduação da
 | Parte | Situação |
 |---|---|
 | 1. Preparação das normas: leitura dos PDFs e divisão por artigo | Programa pronto; normas em conferência |
-| 2. Banco de dados e busca (PostgreSQL e pgvector) | A fazer |
+| 2. Banco de dados e busca (PostgreSQL e pgvector) | Funciona no computador local; falta conferir as perguntas de teste |
 | 3. API e resposta com IA (RAG) | A fazer |
 | 4. Página e publicação | A fazer |
 | 5. Medição da qualidade | A fazer |
@@ -35,6 +35,24 @@ catálogo conferido ─► baixa o PDF ─► confere o número ─► limpa ─
 - **Calendário:** a tabela é lida pelas bordas desenhadas no PDF, uma atividade por trecho.
 - **Na dúvida, para:** se faltar um artigo, se o PDF for de outra norma ou se sobrar um CPF, nada é gravado.
 
+## Busca
+
+Estudante pergunta "tirei 5 de média, ainda tenho chance?", mas a norma fala em "média parcial" e "Avaliação Final". Por isso há duas buscas, e o resultado junta as duas:
+
+- **Por palavras:** BM25 em SQL, com o dicionário de português do PostgreSQL. Funciona com ou sem acentos.
+- **Por significado:** vetores no pgvector, gerados por um modelo que roda no próprio computador, sem chave de API.
+- **Combinada:** soma pela posição em cada lista (*reciprocal rank fusion*).
+
+Resultado em 24 perguntas, contando quando o artigo certo aparece entre os 5 primeiros:
+
+| Modelo de vetores | Palavras | Significado | Combinada |
+|---|---|---|---|
+| MiniLM multilíngue (em uso) | 14 | 16 | **19** |
+| MPNet multilíngue | 14 | 20 | 19 |
+| E5 large multilíngue | 14 | 19 | 18 |
+
+**Limites desta medida:** são poucas perguntas, escritas durante o desenvolvimento e ainda não conferidas por outra pessoa. A busca foi ajustada com elas, então o resultado tende a ser otimista. Diferenças de um ou dois acertos não provam que um modelo é melhor. O menor foi mantido por ser mais leve. A medida final usará dúvidas reais de estudantes, que não participaram dos ajustes.
+
 ## Como rodar
 
 Precisa de Python 3.12 ou mais novo.
@@ -48,6 +66,16 @@ pytest                                   # testes, sem internet
 python -m normas                         # só normas conferidas: saida/trechos.jsonl
 python -m normas --previa --amostra 30   # inclui as não conferidas, em arquivos separados
 ```
+
+Para buscar, usando as normas ainda não conferidas:
+
+```bash
+python -m busca carregar --previa
+python -m busca perguntar "posso fazer estágio nas férias?"
+python -m busca avaliar
+```
+
+O PostgreSQL local vem junto com a instalação de desenvolvimento. O modelo (cerca de 220 MB) é baixado na primeira vez. Com a variável `DATABASE_URL`, o programa usa outro banco e só aceita normas conferidas.
 
 Os PDFs são baixados dos sites da UFERSA e não ficam no repositório.
 
