@@ -84,3 +84,8 @@ def test_resposta_que_nao_e_pdf_nao_fica_salva(doc, tmp_path):
     with pytest.raises(ValueError, match="PDF"):
         baixar(doc(), tmp_path, buscar=lambda url: b"<html>erro</html>")
     assert list(tmp_path.iterdir()) == []
+
+
+def test_nota_de_revogado_sai_junto_com_o_texto_riscado():
+    texto = limpar(["c) maior idade.\n(Revogado pela\nResolução nº 85, de 2023)\nArt. 4º Fim."])[0]
+    assert texto == "c) maior idade.\nArt. 4º Fim."

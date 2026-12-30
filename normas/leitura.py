@@ -10,6 +10,8 @@ from normas.catalogo import Documento
 CPF = re.compile(r"(?:CPF\s*(?:n[º°.]*)?\s*:?\s*)?(?<![\d.])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)")
 ASSINATURA_DIGITAL = re.compile(r"^[A-ZÀ-Ü .]+:\s*\d{11}$")
 NUMERO_DE_PAGINA = re.compile(r"^Página \d+ de \d+$")
+# O trecho revogado sai por estar riscado; a nota que o acompanha ficaria solta.
+NOTA_DE_REVOGADO = re.compile(r"^\(Revogad[oa]\s+pel[^)]*\)[ \t]*\n?", re.MULTILINE)
 LINHAS_DE_CABECALHO = 5
 
 
@@ -60,7 +62,8 @@ def limpar(paginas: list[str]) -> list[str]:
         while linhas and linhas[0] in repetidas:
             linhas = linhas[1:]
         uteis = (CPF.sub("", l).strip() for l in linhas if not ASSINATURA_DIGITAL.match(l.strip()))
-        limpas.append("\n".join(l for l in uteis if l and not NUMERO_DE_PAGINA.match(l)))
+        texto = "\n".join(l for l in uteis if l and not NUMERO_DE_PAGINA.match(l))
+        limpas.append(NOTA_DE_REVOGADO.sub("", texto))
     return limpas
 
 
